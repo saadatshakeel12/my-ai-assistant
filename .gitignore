@@ -1,0 +1,30 @@
+# Local Python environment (recreate with: python -m venv .venv && pip install -r requirements.txt)
+.venv/
+venv/
+env/
+
+# Bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Local RAG index (rebuild with: python skills/index_documents.py)
+data/
+*.pkl
+
+# Secrets / local env
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Notebooks checkpoints
+.ipynb_checkpoints/

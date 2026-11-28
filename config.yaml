@@ -1,0 +1,25 @@
+# ============================================================
+# PARTICIPANT: edit this file — then ask Cursor to apply/run it
+# ============================================================
+
+assistant_name: "Northwind Helper"
+# One line: who is this for?
+audience: "Customer support trainees asking about store policies"
+
+# Folder of .txt knowledge files (relative to this project)
+knowledge_dir: "knowledge"
+
+# Retrieval knobs (same ideas as the Colab lab)
+chunk_size: 400
+chunk_overlap: 80
+top_k: 3
+
+# Generation
+# "stub" = show retrieved passages only (no model required)  ← start here
+# "ollama" = call a local Ollama model (optional stretch)
+generator: "ollama"
+ollama_model: "llama3.2"
+ollama_base_url: "http://localhost:11434"
+
+# Path to the system prompt file
+system_prompt_path: "prompts/system.md"

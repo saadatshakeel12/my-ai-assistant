@@ -1,0 +1,17 @@
+Northwind Outfitters — Refund & Returns Policy
+Last updated: March 2025
+
+Online orders may be returned within 30 days of delivery for a full refund,
+provided items are unused and in original packaging with tags attached.
+
+Sale items marked "Final Sale" cannot be returned or exchanged.
+
+To start a return, open the Orders page, select the order, and click
+"Request return." You will receive a prepaid shipping label by email
+within one business day.
+
+Refunds are issued to the original payment method within 5–7 business
+days after the warehouse receives and inspects the return.
+
+Damaged or incorrect items: contact support within 14 days of delivery
+for a free replacement or full refund, including return shipping.
