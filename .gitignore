@@ -15,6 +15,11 @@ __pycache__/
 data/
 *.pkl
 
+# Local documents — keep on your laptop; do not push personal files
+knowledge/*.txt
+documents/
+docs/*.txt
+
 # Secrets / local env
 .env
 .env.*

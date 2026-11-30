@@ -45,16 +45,13 @@ If something says “python not found”, ask a facilitator for help installing 
 ## Step 3 — Add your information
 
 1. In the left file list, open the folder called **`knowledge`**
-2. You will see sample files like `refund-policy.txt` (a fake shop)
-3. Either:
-   - **Replace** those files with your own, or  
-   - **Delete** them and add new ones
-4. Your files must end with **`.txt`**  
-   Examples: `hours.txt`, `prices.txt`, `faq.txt`
-5. Open a file and type (or paste) the information you want the assistant to know
-6. Save the file (**Ctrl+S**)
+2. Put your `.txt` files there (examples: `hours.txt`, `prices.txt`, `faq.txt`)
+3. Optional starter samples: copy from `examples/northwind/` into `knowledge/`
+4. Open a file and type (or paste) the information you want the assistant to know
+5. Save the file (**Ctrl+S**)
 
-Tip: write clear short paragraphs. The assistant can only answer from what you put here.
+Tip: write clear short paragraphs. The assistant can only answer from what you put here.  
+Your `knowledge/*.txt` files stay on your laptop (they are not uploaded to Git).
 
 ---
 
