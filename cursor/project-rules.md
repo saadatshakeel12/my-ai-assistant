@@ -5,4 +5,5 @@
 - After knowledge/config chunk changes, run `python skills/index_documents.py`.
 - Default generator is stub; only enable Ollama when the user asks and it is installed.
 - No paid cloud LLM APIs by default.
-- Keep deps workshop-light (`scikit-learn` / TF-IDF). Do not add torch, sentence-transformers, or Chroma unless the user explicitly wants a non-workshop stretch.
+- Keep deps workshop-light. Default retrieval is TF-IDF; optional neural embeddings use local Ollama (`embedding: ollama`, model like `nomic-embed-text`) — not torch/sentence-transformers/Chroma unless explicitly requested.
+- After changing `embedding` / `embedding_model`, re-run `python skills/index_documents.py`.

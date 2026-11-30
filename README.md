@@ -27,7 +27,8 @@ Supporting modules (imported by those scripts):
 
 ## Setup
 
-Participants: follow **`PARTICIPANT_BRIEF.md`** (plain-language steps).
+Participants: follow **`PARTICIPANT_BRIEF.md`** (plain-language steps).  
+Optional local AI: **`OLLAMA_SETUP.md`** (+ `scripts/setup_ollama.ps1` / `scripts/setup_ollama.sh`).
 
 Short version (Windows — copy/paste in the Cursor terminal):
 

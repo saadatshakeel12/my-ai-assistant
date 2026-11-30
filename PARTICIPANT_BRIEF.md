@@ -140,8 +140,21 @@ Then:
 
 ---
 
+## Optional — Ollama (real answers + neural embeddings)
+
+Only if facilitators ask, or you want the stretch path:
+
+1. Read **`OLLAMA_SETUP.md`**
+2. Or run **`scripts/setup_ollama.ps1`** (Windows) / **`scripts/setup_ollama.sh`** (Mac/Linux)
+3. Turn on `embedding: ollama` and `generator: ollama` in `config.yaml`
+4. Re-index, then chat
+
+The basic workshop works without Ollama (`tfidf` + `stub`).
+
+---
+
 ## Need help from Cursor?
 
 Paste this into the Cursor chat:
 
-> Keep the Python skills in `skills/`. Help me put my documents in `knowledge/`, update `config.yaml` if needed, re-index, and test one question that is in my docs and one that is not. Keep the stub generator.
+> Keep the Python skills in `skills/`. Help me put my documents in `knowledge/`, update `config.yaml` if needed, re-index, and test one question that is in my docs and one that is not. Keep the stub generator unless Ollama is already set up.

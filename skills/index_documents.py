@@ -21,7 +21,11 @@ def main() -> None:
     cfg = load_config()
     index = build_index(cfg)
     path = save_index(index)
+    mode = index.get("embedding_mode", "tfidf")
     print("Indexed successfully.")
+    print(f"  Embedding: {mode}")
+    if mode == "ollama":
+        print(f"  Model:     {index.get('config_snapshot', {}).get('embedding_model')}")
     print(f"  Documents: {len(index['documents'])}")
     for d in index["documents"]:
         print(f"    - {d['title']}")

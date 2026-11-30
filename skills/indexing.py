@@ -5,9 +5,15 @@ from __future__ import annotations
 import pickle
 from pathlib import Path
 
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from .config_loader import index_path, knowledge_dir, load_config
+from .embeddings import (
+    embed_texts_ollama,
+    embedding_mode,
+    embedding_model_name,
+)
 
 
 def load_documents(docs_dir: Path | None = None) -> list[dict]:
@@ -56,7 +62,7 @@ def build_chunks(documents: list[dict], size: int, overlap: int) -> list[dict]:
 
 
 def build_index(cfg: dict | None = None) -> dict:
-    """Load docs → chunk → TF-IDF matrix. Returns an in-memory index dict."""
+    """Load docs → chunk → TF-IDF or Ollama embeddings. Returns an in-memory index."""
     cfg = cfg or load_config()
     documents = load_documents(knowledge_dir(cfg))
     if not documents:
@@ -70,20 +76,37 @@ def build_index(cfg: dict | None = None) -> dict:
         overlap=int(cfg.get("chunk_overlap", 80)),
     )
     texts = [c["text"] for c in chunks]
-    vectorizer = TfidfVectorizer(stop_words="english")
-    matrix = vectorizer.fit_transform(texts)
+    mode = embedding_mode(cfg)
 
-    return {
+    index: dict = {
         "documents": [{"title": d["title"], "path": d.get("path")} for d in documents],
         "chunks": chunks,
-        "vectorizer": vectorizer,
-        "matrix": matrix,
+        "embedding_mode": mode,
         "config_snapshot": {
             "chunk_size": cfg.get("chunk_size"),
             "chunk_overlap": cfg.get("chunk_overlap"),
             "top_k": cfg.get("top_k"),
+            "embedding": mode,
         },
     }
+
+    if mode == "ollama":
+        print(f"Embedding with Ollama model: {embedding_model_name(cfg)}")
+        vectors = embed_texts_ollama(texts, cfg=cfg)
+        matrix = np.asarray(vectors, dtype=np.float32)
+        # L2-normalize for cosine via dot product
+        norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+        norms[norms == 0] = 1.0
+        matrix = matrix / norms
+        index["embeddings"] = matrix
+        index["config_snapshot"]["embedding_model"] = embedding_model_name(cfg)
+    else:
+        vectorizer = TfidfVectorizer(stop_words="english")
+        matrix = vectorizer.fit_transform(texts)
+        index["vectorizer"] = vectorizer
+        index["matrix"] = matrix
+
+    return index
 
 
 def save_index(index: dict, path: Path | None = None) -> Path:

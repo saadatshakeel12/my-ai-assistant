@@ -14,10 +14,18 @@ chunk_size: 400
 chunk_overlap: 80
 top_k: 3
 
+# Embeddings for retrieval
+# "tfidf"  = word matching (default workshop path, no extra model)
+# "ollama" = neural/semantic embeddings via local Ollama
+# See OLLAMA_SETUP.md to install Ollama + models, then switch to "ollama"
+embedding: "tfidf"
+embedding_model: "nomic-embed-text"
+
 # Generation
-# "stub" = show retrieved passages only (no model required)  ← start here
+# "stub" = show retrieved passages only (no model required)  ← workshop default
 # "ollama" = call a local Ollama model (optional stretch)
-generator: "ollama"
+# See OLLAMA_SETUP.md
+generator: "stub"
 ollama_model: "llama3.2"
 ollama_base_url: "http://localhost:11434"
 
